@@ -11,7 +11,9 @@ SOURCE = "entry.jpg"
 
 def main():
     os.makedirs("/output", exist_ok=True)
-    shutil.copyfile(SOURCE, "/output/entry.png")
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), SOURCE)
+    shutil.copyfile(src, "/output/entry.png")
+    os.chmod("/output/entry.png", 0o644)
 
 
 if __name__ == "__main__":
